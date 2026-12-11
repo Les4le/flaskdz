@@ -1,0 +1,14 @@
+<h1>{{ movie.title }} ({{ movie.release_year }})</h1>
+<p><strong>Жанр:</strong> {{ movie.genre }}</p>
+<p><strong>Режисер:</strong> {{ movie.director }}</p>
+<p><strong>Тривалість:</strong> {{ movie.get_formatted_duration }}</p>
+<p><strong>Студія:</strong> {{ movie.studio }}</p>
+
+<h2>Актори та ролі</h2>
+<ul>
+  {% for item in movie.cast_members.all %}
+  <li>{{ item.actor.full_name }} — {{ item.role }}</li>
+  {% empty %}
+  <li>Список акторів порожній.</li>
+  {% endfor %}
+</ul>

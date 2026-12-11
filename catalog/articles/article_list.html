@@ -1,0 +1,12 @@
+<h1>Список статей</h1>
+<ul>
+  {% for article in articles %}
+  <li>
+    <strong>{{ article.title }}</strong> — {{ article.author }}
+    ({{ article.publication }}, ~{{ article.get_estimated_reading_time_minutes }} хв)
+    <p>{{ article.summary }}</p>
+  </li>
+  {% empty %}
+  <li>Статей поки немає.</li>
+  {% endfor %}
+</ul>
